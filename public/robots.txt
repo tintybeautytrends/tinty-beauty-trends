@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Add the final sitemap URL after the site is deployed and the sitemap is configured.

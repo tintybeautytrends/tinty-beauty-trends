@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const names = { makeup:'Makeup', 'hair-trends':'Hair Trends & Hairstyles', 'hair-care':'Hair Care', 'nail-designs':'Nail Designs', skincare:'Skincare', 'beauty-tutorials':'Beauty Tutorials', 'product-picks':'Beauty Product Picks & Reviews', 'beauty-tips':'Beauty Tips & Inspiration' };
+export function getStaticPaths() {
+  return Object.keys(names).map(slug => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const title = names[slug] || 'Beauty';
+const all = await getCollection('posts', ({data}) => data.status === 'published');
+const posts = all.filter(p => p.data.category.toLowerCase() === title.toLowerCase() || (slug === 'product-picks' && p.data.category.toLowerCase().includes('product')));
+---
+<BaseLayout title={title} description={`Explore ${title.toLowerCase()} ideas, tutorials and inspiration from Tinty Beauty Trends.`}>
+  <header class="page-hero"><div class="wrap"><span class="eyebrow">Explore the edit</span><h1>{title}</h1><p>Beauty inspiration, thoughtful ideas and practical guides.</p></div></header>
+  <section class="section"><div class="wrap">{posts.length ? <div class="article-grid">{posts.map(post => <a class="article-card" href={`/blog/${post.id}/`}><div class="article-image">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} loading="lazy"/> : 'TBT'}</div><div class="article-copy"><span class="pill">{post.data.category}</span><h3>{post.data.title}</h3><p>{post.data.description}</p></div></a>)}</div> : <div class="empty-note">New {title.toLowerCase()} stories are being prepared. Please check back soon.</div>}</div></section>
+</BaseLayout>

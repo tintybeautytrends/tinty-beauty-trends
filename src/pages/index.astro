@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts', ({data}) => data.status === 'published')).sort((a,b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0)).slice(0,6);
+const categories = [
+  ['Makeup','Makeup tips, looks and techniques','/category/makeup/'],
+  ['Hair Trends & Hairstyles','Cuts, colors and styling inspiration','/category/hair-trends/'],
+  ['Hair Care','Routines and practical hair solutions','/category/hair-care/'],
+  ['Nail Designs','Fresh nail art and seasonal ideas','/category/nail-designs/'],
+  ['Skincare','Routines, ingredients and skin tips','/category/skincare/'],
+  ['Beauty Tutorials','Step-by-step guides for everyday beauty','/category/beauty-tutorials/'],
+  ['Product Picks & Reviews','Thoughtful beauty product recommendations','/category/product-picks/'],
+  ['Beauty Tips & Inspiration','Ideas and advice worth saving','/category/beauty-tips/']
+];
+---
+<BaseLayout>
+  <section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">The beauty edit</span><h1>Find your next<br/><em>beauty inspiration.</em></h1><p>Thoughtful beauty tips, wearable trends and practical tutorials to help you feel confident in your own style.</p><a class="btn" href="#categories">EXPLORE BEAUTY</a></div><div class="hero-art" aria-label="Tinty Beauty Trends editorial brand artwork"><span class="hero-monogram">TBT</span></div></div></section>
+  <section class="section" id="categories"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore the edit</span><h2>Beauty, your way.</h2><p class="section-intro">From makeup techniques to nail inspiration, explore the topics you love.</p></div></div><div class="category-grid">{categories.map(([name,desc,url]) => <a class="category-card" href={url}><span>{name}</span><small>{desc}</small></a>)}</div></div></section>
+  <section class="section" style="background:var(--ivory)"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Fresh from the journal</span><h2>Latest beauty stories</h2><p class="section-intro">Helpful ideas and inspiration, thoughtfully gathered in one place.</p></div><a href="/search/">Explore articles →</a></div>{posts.length ? <div class="article-grid">{posts.map(post => <a class="article-card" href={`/blog/${post.id}/`}><div class="article-image">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} loading="lazy"/> : 'TBT'}</div><div class="article-copy"><span class="pill">{post.data.category}</span><h3>{post.data.title}</h3><p>{post.data.description}</p></div></a>)}</div> : <div class="empty-note">Our first beauty stories are being prepared. Check back soon.</div>}</div></section>
+  <section class="section"><div class="wrap split"><div><span class="eyebrow">A little about us</span><h2 class="serif" style="font-size:2.5rem;line-height:1.15">Beauty should feel inspiring, not complicated.</h2><p>Welcome to Tinty Beauty Trends — a place for practical beauty solutions, fresh ideas and approachable inspiration.</p><a class="btn" href="/about/">MEET TINTY</a></div><div class="hero-art" style="min-height:250px"><span class="hero-monogram">BEAUTY<br/>NOTES</span></div></div></section>
+  <section class="section"><div class="wrap newsletter"><span class="eyebrow">The beauty letter</span><h2>Good things are worth sharing.</h2><p>Our newsletter sign-up is coming soon. Follow along for new beauty stories and ideas.</p></div></section>
+</BaseLayout>

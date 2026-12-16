@@ -1,0 +1,79 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Beauty articles
+    type: collection
+    path: src/content/posts
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, status, pubDate]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: description
+        label: SEO description
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Makeup
+            - Hair Trends & Hairstyles
+            - Hair Care
+            - Nail Designs
+            - Skincare
+            - Beauty Tutorials
+            - Beauty Product Picks & Reviews
+            - Beauty Tips & Inspiration
+      - name: status
+        label: Publishing status
+        type: select
+        options:
+          values:
+            - draft
+            - published
+      - name: pubDate
+        label: Publish date
+        type: date
+      - name: cover
+        label: Cover image
+        type: image
+      - name: coverAlt
+        label: Cover image description
+        type: string
+      - name: pinterestImage
+        label: Pinterest image (optional)
+        type: image
+      - name: keywords
+        label: SEO keywords
+        type: string
+      - name: body
+        label: Article content
+        type: rich-text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: siteName
+        type: string
+      - name: tagline
+        type: string
+      - name: contactEmail
+        type: string
+      - name: pinterestUrl
+        type: string
+      - name: amazonAssociateStatement
+        type: string

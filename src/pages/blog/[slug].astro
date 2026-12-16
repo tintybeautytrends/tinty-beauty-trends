@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({data}) => data.status === 'published');
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <header class="page-hero"><div class="wrap"><span class="eyebrow">{post.data.category}</span><h1>{post.data.title}</h1><p>{post.data.description}</p>{post.data.pubDate && <small>Published {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</small>}</div></header>
+  <article class="prose">
+    {post.data.cover && <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} />}
+    <div class="disclosure">Some articles may contain affiliate links. If you purchase through these links, Tinty Beauty Trends may earn a commission at no additional cost to you.</div>
+    <Content />
+    <hr/><p><strong>Enjoyed this guide?</strong> Save it to Pinterest and explore more beauty inspiration at Tinty Beauty Trends.</p>
+  </article>
+</BaseLayout>
