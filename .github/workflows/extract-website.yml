@@ -1,0 +1,28 @@
+
+name: Extract Tinty Beauty Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract website ZIP
+        run: |
+          unzip -o tinty-beauty-trends.zip -d /tmp/tinty
+          cp -a /tmp/tinty/tinty-beauty-trends/. .
+
+      - name: Commit organized website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore Astro website structure" || echo "No changes"
+          git push
