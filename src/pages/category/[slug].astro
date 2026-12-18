@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const names = { makeup:'Makeup', 'hair-trends':'Hair Trends & Hairstyles', 'hair-care':'Hair Care', 'nail-designs':'Nail Designs', skincare:'Skincare', 'beauty-tutorials':'Beauty Tutorials', 'product-picks':'Beauty Product Picks & Reviews', 'beauty-tips':'Beauty Tips & Inspiration' };
 export function getStaticPaths() {
-  return Object.keys(names).map(slug => ({ params: { slug } }));
+  return ['makeup', 'hair-trends', 'hair-care', 'nail-designs', 'skincare', 'beauty-tutorials', 'product-picks', 'beauty-tips'].map(slug => ({ params: { slug } }));
 }
 const { slug } = Astro.params;
 const title = names[slug] || 'Beauty';
